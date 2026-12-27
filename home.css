@@ -1,0 +1,91 @@
+:root{--w:#f5f4ef;--g:#222325;--g2:#2d2e31;--e:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:300 clamp(17px,1.4vw,21px)/1.55 Outfit,sans-serif;background:var(--w);color:var(--g);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2,h3{font-weight:500;line-height:1;letter-spacing:-.025em}
+h2{font-size:clamp(46px,8.5vw,128px)}
+section,footer{padding:clamp(90px,13vw,180px) 6vw}
+.dark{background:var(--g);color:var(--w)}
+
+nav{position:fixed;z-index:9;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(24px,5vw,72px);color:var(--g);border-bottom:1px solid transparent;transition:background .6s var(--e),border-color .6s,padding .5s var(--e),color .4s}
+nav.scrolled img{height:52px}
+nav.scrolled{background:#f5f4efe0;backdrop-filter:blur(12px);border-color:#2223251f;padding-top:10px;padding-bottom:10px}
+nav.on-dark{color:var(--w)}
+nav.scrolled.on-dark{background:#222325e0;border-color:#f5f4ef1f}
+nav img{height:64px;display:block;filter:brightness(0);transition:height .5s var(--e),filter .4s}
+nav.on-dark img,nav.open img{filter:brightness(0) invert(1)}
+.links{display:flex;gap:52px;font-size:13px;font-weight:400;letter-spacing:.26em;text-transform:uppercase}
+.links a{position:relative}
+.links a::after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--e)}
+.links a:hover::after,.links a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+nav.on-dark .links a::after{background:#77787c}
+.menu{display:none;width:38px;height:38px;border-radius:50%;border:1px solid #88888877;background:none;color:inherit;cursor:pointer;position:relative}
+.menu span{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .45s var(--e),opacity .3s}
+.menu span:nth-child(1){top:13px}.menu span:nth-child(2){top:17.5px}.menu span:nth-child(3){top:22px}
+.open .menu span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.open .menu span:nth-child(2){opacity:0}
+.open .menu span:nth-child(3){transform:translateY(-4.5px) rotate(-45deg)}
+@media(max-width:800px){
+ .menu{display:block}
+ nav.open,nav.scrolled.open{background:var(--g);color:var(--w)}
+ .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:6px 24px 20px;background:var(--g);color:var(--w);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .4s,transform .5s var(--e),visibility .4s}
+ .links a{padding:18px 0}
+ .links a::after{display:none}
+ .open .links{opacity:1;visibility:visible;transform:none}
+}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+h1{display:flex;justify-content:center;overflow:hidden}
+h1 img{width:min(100%,1300px);height:auto;animation:up 1.3s var(--e) both}
+.tag{font-size:clamp(30px,5.4vw,82px);font-weight:400;text-align:center;margin-top:4vh;animation:fade 1s .7s both}
+@keyframes up{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0;transform:translateY(24px)}}
+
+.big{font-size:clamp(34px,5.2vw,78px);line-height:1.18;max-width:20em;font-weight:400}
+.big i{font-style:normal;transition:opacity .4s}
+.small{max-width:32em;margin-top:44px;opacity:.7}
+
+.steps{list-style:none;margin-top:70px}
+.steps li{position:sticky;top:calc(100px + var(--i)*22px);min-height:300px;margin-bottom:8vh;padding:clamp(28px,4vw,60px);border-radius:28px;background:var(--g2);box-shadow:0 -12px 30px #0004;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.steps li:nth-child(even){background:var(--w);color:var(--g)}
+.steps h3{font-size:clamp(44px,7vw,100px)}
+.steps p{max-width:26em}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:60px 28px;margin-top:70px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.stage{aspect-ratio:1;border-radius:26px;background:#e7e5de;overflow:hidden}
+.stage img{width:100%;height:100%;object-fit:contain;padding:7%;transition:transform 1s var(--e)}
+.grid a:hover img{transform:scale(1.09) rotate(-2deg)}
+.grid h3{font-size:clamp(28px,3vw,44px);margin:22px 0 4px}
+.btn{display:inline-block;margin-top:60px;padding:18px 36px;border-radius:99px;background:var(--g);color:var(--w);font-weight:400}
+
+.quote{margin-top:70px;border-top:1px solid #f5f4ef33;padding-top:50px}
+.quote p{font-size:clamp(30px,4.4vw,64px);line-height:1.2;max-width:19em}
+.quote footer{padding:24px 0 0;opacity:.6}
+
+.end{padding-bottom:40px;background:#000;color:var(--w)}
+.end h2{font-size:clamp(58px,12.5vw,200px);max-width:8em}
+.social{display:flex;flex-wrap:wrap;gap:14px;margin-top:50px}
+.social a{border:1.5px solid var(--w);border-radius:99px;padding:18px 36px;font-size:clamp(20px,2.4vw,32px);transition:background .4s,color .4s}
+.social a:hover{background:var(--w);color:#000}
+.legal{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:110px;border-top:1px solid #f5f4ef33;padding-top:30px;font-size:17px}
+.legal small{margin-left:auto;font-size:inherit}
+
+.js .rv{opacity:0;transform:translateY(60px);transition:opacity 1s var(--e),transform 1.2s var(--e)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+/* Hero image areas: drop hero-1.jpg, hero-2.jpg, hero-3.jpg next to index.html */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,28px);margin-top:clamp(56px,9vh,110px)}
+.shots div{aspect-ratio:2/3;border-radius:24px;background:#dddbd4 center/cover no-repeat;animation:fade 1s .9s both}
+@media(max-width:700px){.shots{grid-template-columns:1fr}}
+
+/* ROCK sits at the centre of the first screen; images are staggered */
+.hero{min-height:0;padding-top:0}
+.intro{height:auto;min-height:88svh;padding-top:12svh;display:flex;flex-direction:column;justify-content:center}
+.shots{margin-top:0;align-items:start}
+@media(min-width:701px){
+ .shots div:nth-child(1){margin-top:clamp(30px,5vw,80px)}
+ .shots div:nth-child(2){margin-top:clamp(60px,10vw,160px)}
+}

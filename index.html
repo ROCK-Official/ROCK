@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROCK. Made real. Made rock.</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<nav>
+ <a href="#top" aria-label="ROCK home"><img src="rock-logo-stacked.png" alt="ROCK"></a>
+ <div class="links">
+  <a href="products.html">Products</a>
+  <a href="#process">Process</a>
+  <a href="#contact">Contact</a>
+  <a href="#about">About us</a>
+ </div>
+ <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<main id="top">
+<section class="hero">
+ <div class="intro">
+ <h1><img src="rock-logo-horizontal.svg" alt="ROCK"></h1>
+ <p class="tag">Made real. Made rock.</p>
+ </div>
+ <div class="shots">
+  <div role="img" aria-label="ROCK product photo 1" style="background-image:url(hero-1.jpg)"></div>
+  <div role="img" aria-label="ROCK product photo 2" style="background-image:url(hero-2.jpg)"></div>
+  <div role="img" aria-label="ROCK product photo 3" style="background-image:url(hero-3.jpg)"></div>
+ </div>
+</section>
+
+<section class="dark" id="about" data-dark>
+ <p class="big" id="words">ROCK is a one person studio. I design and 3D print home decor, collectibles and useful everyday things, made when you order them.</p>
+ <p class="small rv">Everything is printed in PLA on my own printer, so you can ask for your own colour, size or text.</p>
+</section>
+
+<section class="dark" id="process" data-dark>
+ <h2 class="rv">How it works</h2>
+ <ol class="steps">
+  <li style="--i:0"><h3>You order</h3><p>Pick a product or tell me what you want. You get the price and time before anything starts.</p></li>
+  <li style="--i:1"><h3>I model it</h3><p>I design or adjust the 3D model to match your order.</p></li>
+  <li style="--i:2"><h3>I print it</h3><p>Your piece is printed layer by layer, then checked by hand.</p></li>
+  <li style="--i:3"><h3>It reaches you</h3><p>I pack it carefully and send it to your door.</p></li>
+ </ol>
+</section>
+
+<section id="products">
+ <h2 class="rv">Things I make</h2>
+ <div class="grid">
+  <a class="rv" href="products.html"><div class="stage"><img src="wall-headphone-stand.png" alt="Wall headphone stand"></div><h3>Wall Headphone Stand</h3><p>Keeps your headphones off the desk.</p></a>
+  <a class="rv" href="products.html"><div class="stage"><img src="controller-stand.png" alt="Controller stand"></div><h3>Controller Stand</h3><p>Holds your controller upright.</p></a>
+  <a class="rv" href="products.html"><div class="stage"><img src="under-desk-headphone-stand.png" alt="Under-desk headphone stand"></div><h3>Under-Desk Stand</h3><p>Sticks below your desk, out of the way.</p></a>
+  <a class="rv" href="products.html"><div class="stage"><img src="custom-keychain.png" alt="Custom keychain"></div><h3>Custom Keychain</h3><p>Printed with your own text.</p></a>
+ </div>
+ <a class="btn" href="products.html">See all products</a>
+</section>
+
+<section class="dark" data-dark>
+ <h2 class="rv">What people say</h2>
+ <!-- Replace with real customer words only -->
+ <blockquote class="quote rv"><p>Your first customer review goes here.</p><footer>Customer name, product bought</footer></blockquote>
+ <blockquote class="quote rv"><p>A second review goes here.</p><footer>Customer name, product bought</footer></blockquote>
+</section>
+</main>
+
+<footer class="end" id="contact">
+ <h2 class="rv">Don’t miss any updates.</h2>
+ <div class="social rv">
+  <a data-link="whatsapp" href="#">Join the WhatsApp group</a>
+  <a data-link="instagram" href="#">Follow on Instagram</a>
+ </div>
+ <div class="legal"><a href="terms.html">Terms and Conditions</a><a href="feedback.html">Feedback</a><a data-link="contact" href="#">Contact us</a><small>© 2026 ROCK</small></div>
+</footer>
+
+<aside class="consent" id="consent" aria-label="Terms notice" hidden>
+ <p>By visiting this site or purchasing anything from it, you agree to our <a href="terms.html">Terms and Conditions</a>.</p>
+ <button type="button">Got it</button>
+</aside>
+<script>
+(()=>{const box=document.getElementById('consent');
+try{if(localStorage.getItem('rock-terms'))return}catch(e){}
+setTimeout(()=>box.hidden=false,1200);
+box.querySelector('button').onclick=()=>{box.hidden=true;try{localStorage.setItem('rock-terms','1')}catch(e){}};
+})();
+</script>
+<script src="home.js"></script>
+</body>
+</html>

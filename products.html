@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Products | ROCK</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="products.css">
+</head>
+<body>
+<nav>
+ <a href="index.html" aria-label="ROCK home"><img src="rock-logo-stacked.png" alt="ROCK"></a>
+ <div class="links">
+  <a href="index.html">Home</a>
+  <a href="index.html#process">Process</a>
+  <a href="#contact">Contact</a>
+  <a href="index.html#about">About us</a>
+ </div>
+ <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<main>
+<section class="shop">
+ <h1 class="title">Our products</h1>
+ <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.8 4.8"/></svg><input id="search" type="search" placeholder="Search products" aria-label="Search products"></label>
+ <div class="grid" id="grid"></div>
+ <p id="empty" hidden>No products match your search. Try “stand” or “keychain”.</p>
+</section>
+</main>
+
+<dialog id="panel" aria-labelledby="pName">
+ <button class="close" aria-label="Close">✕</button>
+ <div class="media">
+  <div class="track" id="track"></div>
+  <div class="arrows"><button data-d="-1" aria-label="Previous image">‹</button><button data-d="1" aria-label="Next image">›</button></div>
+ </div>
+ <div class="info">
+  <h2 id="pName"></h2>
+  <div id="view">
+   <p id="pDesc"></p>
+   <p class="price" id="pPrice"></p>
+   <fieldset class="swatches" id="colors"><legend>Colour</legend></fieldset>
+   <p>Material: PLA</p>
+   <button type="button" class="btn" id="orderBtn">Get Quote</button>
+  </div>
+  <form id="order" name="order" method="POST" data-netlify="true" netlify-honeypot="website" hidden>
+   <button type="button" class="back" id="back">← Back to details</button>
+   <p>No payment here. I’ll confirm the price, then send you a UPI QR code on WhatsApp.</p>
+   <input type="hidden" name="form-name" value="order">
+   <input type="hidden" name="product">
+   <input type="hidden" name="colour">
+   <p hidden><label>Leave this empty<input name="website"></label></p>
+   <label>Quantity<input type="number" name="quantity" min="1" value="1" required></label>
+   <label>Your name<input name="name" autocomplete="name" required></label>
+   <label>WhatsApp number<input type="tel" name="phone" autocomplete="tel" pattern="[0-9+ ]{10,15}" title="10 to 15 digits" required></label>
+   <label>Email<input type="email" name="email" autocomplete="email" required></label>
+   <label class="check"><input type="checkbox" name="agreed-terms" value="yes" required> <span>I agree to the <a href="terms.html" target="_blank">Terms and Conditions</a></span></label>
+   <p>Your details are used only to handle your order.</p>
+   <button class="btn">Get Quote</button>
+   <p id="note" role="status"></p>
+  </form>
+ </div>
+</dialog>
+
+<footer class="end" id="contact">
+ <h2 class="rv">Don’t miss any updates.</h2>
+ <div class="social rv">
+  <a data-link="whatsapp" href="#">Join the WhatsApp group</a>
+  <a data-link="instagram" href="#">Follow on Instagram</a>
+ </div>
+ <div class="legal"><a href="terms.html">Terms and Conditions</a><a href="feedback.html">Feedback</a><a data-link="contact" href="#">Contact us</a><small>© 2026 ROCK</small></div>
+</footer>
+
+<script src="products.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

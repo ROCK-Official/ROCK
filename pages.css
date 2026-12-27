@@ -1,0 +1,33 @@
+.doc{max-width:860px;margin:auto;padding:170px 6vw 110px}
+.doc h1{font-size:clamp(48px,8vw,100px);margin-bottom:24px}
+.doc h2{font-size:28px;margin:48px 0 10px}
+form{display:grid;gap:24px;margin-top:44px}
+form label{display:grid;gap:8px;font-weight:400}
+form input:not([type=radio]):not([type=checkbox]),textarea{width:100%;padding:16px 20px;border:1.5px solid #22232555;border-radius:18px;background:none;font:300 18px Outfit,sans-serif;color:var(--g);transition:border-color .4s,background .4s}
+form input:focus,textarea:focus{border-color:var(--g);background:#fff}
+fieldset{border:0;display:flex;gap:10px}
+legend{font-weight:400;margin-bottom:8px}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--g);cursor:pointer;transition:background .3s,color .3s}
+fieldset input:checked+span{background:var(--g);color:var(--w)}
+fieldset input:focus-visible+span{outline:2px solid var(--g);outline-offset:3px}
+form .btn{justify-self:start;margin:0;border:0;font:400 19px Outfit,sans-serif;cursor:pointer}
+
+.consent{position:fixed;z-index:20;left:16px;right:16px;bottom:16px;margin:auto;max-width:640px;display:flex;align-items:center;gap:20px;padding:18px 18px 18px 26px;border-radius:24px;background:var(--g);color:var(--w);font-size:16px;box-shadow:0 18px 50px #0005;animation:fade .8s var(--e)}
+.consent[hidden]{display:none}
+.consent a{text-decoration:underline}
+.consent button{flex:none;padding:12px 24px;border:0;border-radius:99px;background:var(--w);color:var(--g);font:400 16px Outfit,sans-serif;cursor:pointer}
+form [hidden]{display:none}
+form .check{display:flex;gap:12px;align-items:center;font-weight:300}
+.check input[type=checkbox]{width:20px;height:20px;flex:none;padding:0;accent-color:var(--g)}
+form select{width:100%;padding:16px 20px;border:1.5px solid #22232555;border-radius:18px;background:var(--w);font:300 18px Outfit,sans-serif;color:var(--g)}
+form .check a{text-decoration:underline}
+
+/* custom checkbox and underlined terms link */
+form .check{cursor:pointer}
+form .check a{text-decoration:underline;text-underline-offset:4px;font-weight:400}
+.check input[type=checkbox]{appearance:none;-webkit-appearance:none;display:grid;place-content:center;width:24px;height:24px;margin:0;border:1.5px solid var(--g);border-radius:8px;background:transparent;cursor:pointer;transition:background .3s}
+.check input[type=checkbox]::after{content:'';width:6px;height:11px;margin-top:-3px;border:solid var(--w);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .35s var(--e)}
+.check input[type=checkbox]:checked{background:var(--g)}
+.check input[type=checkbox]:checked::after{transform:rotate(45deg) scale(1)}
+.check input[type=checkbox]:focus-visible{outline:2px solid var(--g);outline-offset:3px}

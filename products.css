@@ -1,0 +1,78 @@
+.shop{padding-top:170px}
+.title{font-size:clamp(56px,11vw,170px)}
+.search{display:flex;align-items:center;gap:14px;width:min(100%,420px);margin-top:40px;padding:0 24px;border:1.5px solid #22232555;border-radius:99px;transition:width .6s var(--e),border-color .4s,box-shadow .5s var(--e),background .4s}
+.search:focus-within{width:min(100%,560px);border-color:var(--g);background:#fff;box-shadow:0 14px 36px #22232520}
+.search svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--g);stroke-width:1.7;stroke-linecap:round;transition:transform .6s var(--e)}
+.search:focus-within svg{transform:rotate(-12deg) scale(1.12)}
+#search{flex:1;min-width:0;padding:17px 0;border:0;outline:0;background:none;font:300 19px Outfit,sans-serif;color:var(--g)}
+.shop .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:44px 22px;margin-top:56px}
+.shop .stage{border-radius:22px}
+.shop .grid h3{font-size:23px;margin:16px 0 4px}
+.shop .grid p{font-size:16px;line-height:1.45}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:var(--e)}
+.card{font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer}
+.card:hover img{transform:scale(1.09) rotate(-2deg)}
+[hidden]{display:none!important}
+#empty{margin-top:50px}
+dialog{margin:auto;width:min(1100px,94vw);max-height:90svh;border:0;border-radius:28px;background:var(--w);color:var(--g);overflow:auto}
+dialog[open]{display:grid;grid-template-columns:1fr 1fr;animation:fade .6s var(--e)}
+dialog::backdrop{background:#000a;backdrop-filter:blur(8px)}
+.media{position:relative;background:#e7e5de;min-width:0}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:contain;scroll-snap-align:center;padding:16px;border-radius:32px}
+.arrows{position:absolute;bottom:16px;right:16px;display:flex;gap:8px}
+.arrows button,.close{width:44px;height:44px;border-radius:50%;border:0;background:var(--g);color:var(--w);font-size:20px;cursor:pointer}
+.close{position:absolute;top:16px;right:16px;z-index:2}
+.info{padding:80px 40px 40px;display:flex;flex-direction:column;gap:20px}
+.info h2{font-size:clamp(34px,4vw,54px)}
+.contacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.contacts a{padding:14px 26px;border-radius:99px;background:var(--g);color:var(--w);font-weight:400}
+.contacts a:not([href]){opacity:.4}
+@media(max-width:760px){dialog[open]{grid-template-columns:1fr}.info{padding:28px}}
+
+/* Compact shop grid: 4 across on desktop, 3 on tablet, 2 on phones */
+.shop .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 18px;max-width:1200px;margin-inline:auto}
+.shop .title,.shop .search,#empty{margin-left:max(0px,calc((100% - 1200px)/2))}
+.shop .stage{border-radius:16px}
+.shop .grid h3{font-size:19px;line-height:1.2;margin:14px 0 4px}
+.shop .grid p{font-size:15px}
+@media(max-width:1000px){.shop .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.shop .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.shop .grid p{display:none}}
+
+/* order form inside the pop-up */
+.info form{margin-top:0;gap:16px}
+.info .btn{align-self:flex-start;margin:auto 0 0;border:0;font:400 18px Outfit,sans-serif;cursor:pointer}
+.back{justify-self:start;border:0;background:none;color:inherit;font:400 16px Outfit,sans-serif;cursor:pointer}
+.media{align-self:start;position:sticky;top:0}
+@media(max-width:760px){.media{position:relative}}
+
+/* pop-up: full-width button, price, colours */
+#view,.info form{flex:1;display:flex;flex-direction:column;gap:18px}
+.info .btn{align-self:stretch;margin:auto 0 0;width:100%;text-align:center;padding:20px;transition:transform .4s var(--e),box-shadow .4s}
+.info .btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px #22232540}
+.info .btn:active{transform:scale(.98)}
+.price{font-size:36px;font-weight:500}
+.swatches{flex-wrap:wrap;gap:12px}
+.swatches span{width:36px;height:36px;border:3px solid var(--w);box-shadow:0 0 0 1px #22232533;transition:transform .4s var(--e),box-shadow .4s}
+.swatches label:hover span{transform:scale(1.12)}
+.swatches input:checked+span{box-shadow:0 0 0 2px var(--g);transform:scale(1.12)}
+.swatches input:focus-visible+span{outline:2px solid var(--g);outline-offset:4px}
+
+/* animations */
+dialog[open]{animation:pop .65s var(--e)}
+dialog::backdrop{animation:dim .5s ease}
+dialog.closing{animation:pop .35s ease reverse forwards}
+dialog.closing::backdrop{animation:dim .35s ease reverse forwards}
+#view>*,.info form>*{animation:slide .6s var(--e) backwards}
+#view>:nth-child(2),.info form>:nth-child(2){animation-delay:.05s}
+#view>:nth-child(3),.info form>:nth-child(n+3){animation-delay:.1s}
+#view>:nth-child(n+4){animation-delay:.15s}
+@keyframes pop{from{opacity:0;transform:translateY(36px) scale(.96)}}
+@keyframes dim{from{opacity:0}}
+@keyframes slide{from{opacity:0;transform:translateY(16px)}}
+
+/* button stays put: only its colour changes on hover */
+.info .btn{transition:background .35s}
+.info .btn:hover{transform:none;box-shadow:none;background:#000}
+.info .btn:active{transform:none}
+.info #view>.btn,.info form>.btn{animation:dim .5s .1s backwards}
