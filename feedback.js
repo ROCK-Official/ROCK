@@ -1,10 +1,12 @@
-// YOUR WHATSAPP NUMBER with country code, digits only (e.g. 91XXXXXXXXXX)
-const WHATSAPP='';
-document.getElementById('fb').onsubmit=e=>{
+// Sends to Netlify Forms without leaving the page (works only on the deployed site)
+document.getElementById('fb').onsubmit=async e=>{
  e.preventDefault();
- const d=new FormData(e.target),note=document.getElementById('note');
- if(!WHATSAPP){note.textContent='Feedback isn’t set up yet. Please try again later.';return}
- const text=`Feedback from ${d.get('name')}\nProduct: ${d.get('product')||'-'}\nRating: ${d.get('rating')}/5\n${d.get('message')}`;
- window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,'_blank','noopener');
- note.textContent='WhatsApp is opening. Press send there to finish.';
+ const form=e.target,note=document.getElementById('note'),btn=form.querySelector('.btn');
+ btn.disabled=true;note.textContent='Sending…';
+ try{
+  const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+  if(!res.ok)throw new Error(res.status);
+  form.reset();note.textContent='Thank you! Your feedback has been sent.';
+ }catch(err){note.textContent='That didn’t send. Please try again in a moment.'}
+ btn.disabled=false;
 };

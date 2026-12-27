@@ -24,12 +24,15 @@
 <main class="doc">
 <h1>Tell me how I did</h1>
 <p>Good or bad, it helps me make the next print better.</p>
-<form id="fb">
+<form id="fb" name="feedback" method="POST" data-netlify="true" netlify-honeypot="website">
+ <input type="hidden" name="form-name" value="feedback">
+ <p hidden><label>Leave this empty<input name="website"></label></p>
  <label>Your name<input name="name" required></label>
  <label>What did you order? (optional)<input name="product"></label>
  <fieldset><legend>Rating</legend><label><input type="radio" name="rating" value="1" required><span>1</span></label><label><input type="radio" name="rating" value="2" required><span>2</span></label><label><input type="radio" name="rating" value="3" required><span>3</span></label><label><input type="radio" name="rating" value="4" required><span>4</span></label><label><input type="radio" name="rating" value="5" required><span>5</span></label></fieldset>
  <label>Your feedback<textarea name="message" rows="5" required></textarea></label>
- <button class="btn">Send on WhatsApp</button>
+ <label class="check"><input type="checkbox" name="can-publish" value="yes"> You can show my name and feedback on the website</label>
+ <button class="btn">Send</button>
  <p id="note" role="status"></p>
 </form>
 </main>
