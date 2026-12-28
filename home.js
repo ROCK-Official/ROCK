@@ -49,3 +49,31 @@ const scroll=()=>{
  words.forEach((w,i)=>w.style.opacity=calm||i<n?1:.18);
 };
 addEventListener('scroll',scroll,{passive:true});scroll();
+
+// Terms gate: shown until accepted, on every page except the terms page itself
+(()=>{
+ if(/\/terms(\.html)?$/.test(location.pathname))return;
+ const KEY='rock-tos-v3';
+ try{if(localStorage.getItem(KEY))return}catch(e){}
+ const gate=document.createElement('dialog');
+ gate.className='gate';
+ gate.setAttribute('aria-labelledby','gateTitle');
+ gate.innerHTML=`<h2 id="gateTitle">Welcome to ROCK.</h2>
+ <p>By visiting this site you agree to our <a href="terms.html">Terms and Conditions</a>.</p>
+ <hr>
+ <button type="button">Accept &amp; Continue</button>`;
+ document.body.append(gate);
+ let accepted=false;
+ const open=()=>{gate.showModal();gate.tabIndex=-1;gate.focus();document.documentElement.classList.add('gated');gate.offsetWidth;gate.classList.add('show')};
+ gate.addEventListener('cancel',e=>e.preventDefault()); // Esc does not skip it
+ gate.addEventListener('close',()=>{if(!accepted)open()});
+ gate.querySelector('button').onclick=e=>{
+  accepted=true;
+  e.target.disabled=true;
+  try{localStorage.setItem(KEY,new Date().toISOString())}catch(err){}
+  // short pause, then a slow fade
+  setTimeout(()=>gate.classList.remove('show'),250);
+  setTimeout(()=>{gate.close();gate.remove();document.documentElement.classList.remove('gated')},1350);
+ };
+ setTimeout(open,900); // let the page settle first
+})();

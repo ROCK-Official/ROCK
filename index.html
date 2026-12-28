@@ -77,17 +77,6 @@
  <div class="legal"><a href="terms.html">Terms and Conditions</a><a href="feedback.html">Feedback</a><a data-link="contact" href="#">Contact us</a><small>© 2026 ROCK</small></div>
 </footer>
 
-<aside class="consent" id="consent" aria-label="Terms notice" hidden>
- <p>By visiting this site or purchasing anything from it, you agree to our <a href="terms.html">Terms and Conditions</a>.</p>
- <button type="button">Got it</button>
-</aside>
-<script>
-(()=>{const box=document.getElementById('consent');
-try{if(localStorage.getItem('rock-terms'))return}catch(e){}
-setTimeout(()=>box.hidden=false,1200);
-box.querySelector('button').onclick=()=>{box.hidden=true;try{localStorage.setItem('rock-terms','1')}catch(e){}};
-})();
-</script>
 <script src="home.js"></script>
 </body>
 </html>
