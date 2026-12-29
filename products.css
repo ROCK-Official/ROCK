@@ -76,3 +76,26 @@ dialog.closing::backdrop{animation:dim .35s ease reverse forwards}
 .info .btn:hover{transform:none;box-shadow:none;background:#000}
 .info .btn:active{transform:none}
 .info #view>.btn,.info form>.btn{animation:dim .5s .1s backwards}
+
+/* order sent: blurred pop-up with a green tick */
+.media,.info{transition:filter .5s ease,opacity .5s ease}
+dialog.sent>.media,dialog.sent>.info{filter:blur(12px);opacity:.25;user-select:none}
+.done{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12vw;text-align:center;pointer-events:none;visibility:hidden}
+dialog.sent .done{visibility:visible}
+.done svg{width:110px;height:110px;fill:none;stroke:#2e9e5b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.done circle,.done path{stroke-dasharray:1 1;stroke-dashoffset:1}
+.done h3{font-size:clamp(30px,4vw,44px);font-weight:500;line-height:1.2}
+.done p{max-width:320px}
+dialog.sent .done svg{animation:tick-pop .6s var(--e) both}
+dialog.sent .done circle{animation:draw .6s ease forwards}
+dialog.sent .done path{animation:draw .45s .5s ease forwards}
+dialog.sent .done h3,dialog.sent .done p{animation:slide .6s .75s var(--e) backwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes tick-pop{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.done *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* closing fade: needs its own keyframe names, or the browser won't replay the finished opening animation */
+dialog[open].closing{animation:leave .35s ease forwards}
+dialog[open].closing::backdrop{animation:leave-dim .35s ease forwards}
+@keyframes leave{to{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes leave-dim{to{opacity:0}}

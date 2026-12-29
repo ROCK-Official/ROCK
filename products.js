@@ -9,12 +9,21 @@ const PRODUCTS=[
 const COLORS=[['Graphite','#2d2e31'],['Coral','#e8705f'],['Sage','#8aa68b'],['Ocean','#3f6fa8'],['Sand','#d8b985']];
 const $=id=>document.getElementById(id),panel=$('panel'),track=$('track');
 const form=$('order');
+let visit=0;
+// blurs the pop-up and plays the green tick after a request goes through
+function setSent(on){
+ if(!on){visit++;form.querySelector('.btn').disabled=false}
+ $('back').disabled=on;
+ panel.classList.toggle('sent',on);
+ $('doneTitle').textContent=on?'Order sent!':'';
+ $('doneText').textContent=on?'Please check your email for more information.':'';
+}
 function showForm(on){form.hidden=!on;$('view').hidden=on;panel.scrollTop=0}
 function open_(p){
  $('pName').textContent=p.name;$('pDesc').textContent=p.desc;
  track.innerHTML=p.images.map(s=>`<img src="${s}" alt="${p.name}">`).join('');
  panel.querySelector('.arrows').hidden=p.images.length<2;
- form.reset();form.elements.product.value=p.name;
+ form.reset();setSent(false);form.elements.product.value=p.name;
  $('pPrice').textContent='₹'+p.price;
  $('colors').querySelectorAll('label').forEach(l=>l.remove());
  COLORS.forEach(([n,c],i)=>$('colors').insertAdjacentHTML('beforeend',`<label title="${n}"><input type="radio" name="swatch" value="${n}" aria-label="${n}" ${i?'':'checked'}><span style="background:${c}"></span></label>`));
@@ -59,11 +68,15 @@ $('back').onclick=()=>showForm(false);
 form.onsubmit=async e=>{
  e.preventDefault();
  const btn=form.querySelector('.btn'),note=$('note');
+ const mine=visit;
  btn.disabled=true;note.textContent='Sending…';
  try{
   const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
   if(!res.ok)throw new Error(res.status);
-  note.textContent='Request received! I’ll message you on WhatsApp with your quote.';
- }catch(err){note.textContent='That didn’t send. Please try again in a moment.'}
- btn.disabled=false;
+  if(mine!==visit)return; // pop-up was reopened while this was sending
+  note.textContent='';panel.scrollTop=0;setSent(true);panel.querySelector('.close').focus();
+ }catch(err){
+  if(mine!==visit)return;
+  note.textContent='That didn’t send. Please try again in a moment.';btn.disabled=false;
+ }
 };
