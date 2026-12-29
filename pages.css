@@ -31,3 +31,6 @@ form .check a{text-decoration:underline;text-underline-offset:4px;font-weight:40
 .check input[type=checkbox]:checked{background:var(--g)}
 .check input[type=checkbox]:checked::after{transform:rotate(45deg) scale(1)}
 .check input[type=checkbox]:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+
+/* credits page: underline model and creator links */
+.doc a.credit{text-decoration:underline;text-underline-offset:4px}
