@@ -9,12 +9,12 @@ section,footer{padding:clamp(90px,13vw,180px) 6vw}
 .dark{background:var(--g);color:var(--w)}
 
 nav{position:fixed;z-index:9;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(24px,5vw,72px);color:var(--g);border-bottom:1px solid transparent;transition:background .6s var(--e),border-color .6s,padding .5s var(--e),color .4s}
-nav.scrolled img{height:52px}
+nav.scrolled a[aria-label="ROCK home"] svg{height:52px}
 nav.scrolled{background:#f5f4efe0;backdrop-filter:blur(12px);border-color:#2223251f;padding-top:10px;padding-bottom:10px}
 nav.on-dark{color:var(--w)}
 nav.scrolled.on-dark{background:#222325e0;border-color:#f5f4ef1f}
-nav img{height:64px;display:block;filter:brightness(0);transition:height .5s var(--e),filter .4s}
-nav.on-dark img,nav.open img{filter:brightness(0) invert(1)}
+nav a[aria-label="ROCK home"] svg{height:64px;width:auto;display:block;color:var(--g);fill:currentColor;transition:height .5s var(--e),color .4s}
+nav.on-dark a[aria-label="ROCK home"] svg,nav.open a[aria-label="ROCK home"] svg{color:var(--w)}
 .links{display:flex;gap:52px;font-size:13px;font-weight:400;letter-spacing:.26em;text-transform:uppercase}
 .links a{position:relative}
 .links a::after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--e)}
@@ -119,9 +119,3 @@ body input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=sear
 .dots{display:flex;gap:8px;margin-top:32px}
 .dots i{width:8px;height:8px;border-radius:99px;background:#f5f4ef44;transition:width .5s var(--e),background .5s}
 .dots i.on{width:26px;background:#f5f4ef}
-
-/* smooth cross-fade when moving between pages (browsers without support just switch) */
-@media(prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
- ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
-}

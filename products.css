@@ -188,3 +188,13 @@ html{scrollbar-gutter:stable}
 .swatches .any input:focus-visible+span{outline:2px solid var(--g);outline-offset:4px}
 /* pictures fade back in when you return from the designer */
 #track:not([hidden]),.arrows:not([hidden]){animation:dim .5s ease}
+/* page entrance: heading swipes up like the ROCK logo on the home page, products follow */
+.shop .title{padding-bottom:.12em}
+.shop .title span{animation:up 1.3s var(--e) both}
+.shop .search,.shop .grid{animation:swipe 1.3s var(--e) .15s backwards}
+@keyframes swipe{from{opacity:0;transform:translateY(35vh)}}
+/* keeps the footer below the screen while the products are still loading */
+.shop{min-height:100svh}
+/* footer stays invisible while the page opens, then fades in; lvh covers phones whose address bar is hidden */
+.shop{min-height:100lvh}
+footer{animation:dim .5s ease 1s backwards}
