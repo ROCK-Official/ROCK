@@ -1,5 +1,5 @@
 // PASTE YOUR LINKS HERE
-const LINKS={whatsapp:'',instagram:'',terms:'',feedback:'',contact:''};
+const LINKS={whatsapp:'https://chat.whatsapp.com/JxojMi5sXGYGnJuFxE4hpQ',instagram:'',terms:'',feedback:'',contact:'tel:+919717874372'};
 document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u)a.href=u;else a.onclick=e=>e.preventDefault()});
 
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,4 +76,31 @@ addEventListener('scroll',scroll,{passive:true});scroll();
   setTimeout(()=>{gate.close();gate.remove();document.documentElement.classList.remove('gated')},1350);
  };
  setTimeout(open,900); // let the page settle first
+})();
+
+// Reviews: slide left every few seconds, or swipe
+(()=>{
+ const box=document.querySelector('.reviews');
+ if(!box)return;
+ const row=box.querySelector('.slides'),dots=box.querySelector('.dots'),total=row.children.length;
+ if(total<2)return;
+ dots.innerHTML='<i></i>'.repeat(total);
+ let at=0,busy=false,timer,startX=null;
+ const mark=()=>[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===at));
+ const set=(x,smooth)=>{row.classList.toggle('move',smooth);row.style.transform=`translateX(${x}%)`};
+ function show(dir){
+  if(busy)return;busy=true;
+  at=(at+dir+total)%total;mark();
+  if(dir<0){row.prepend(row.lastElementChild);set(-100,false);row.offsetWidth;set(0,true)}
+  else set(-100,true);
+  setTimeout(()=>{if(dir>0){row.append(row.firstElementChild);set(0,false)}busy=false},920);
+ }
+ const stop=()=>clearInterval(timer);
+ const play=()=>{stop();if(!calm)timer=setInterval(()=>show(1),5000)};
+ box.onpointerenter=stop;box.onpointerleave=play;
+ box.onpointerdown=e=>{startX=e.clientX;stop()};
+ box.onpointerup=e=>{const d=e.clientX-startX;if(startX!==null&&Math.abs(d)>40)show(d<0?1:-1);startX=null;if(e.pointerType!=='mouse')play()};
+ box.onpointercancel=()=>{startX=null;play()};
+ box.onkeydown=e=>{if(e.key==='ArrowRight')show(1);if(e.key==='ArrowLeft')show(-1)};
+ mark();play();
 })();

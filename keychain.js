@@ -9,7 +9,7 @@ const KC={
  let font,colour,ink;
  const swatch=(group,[name,hex],on)=>`<label title="${name}"><input type="radio" name="${group}" value="${name}" data-hex="${hex}" aria-label="${name}"${on?' checked':''}><span style="background:${hex}"></span></label>`;
  q('kcFonts').insertAdjacentHTML('beforeend',KC.fonts.map(([n,w],i)=>`<label><input type="radio" name="kcFont" value="${n}"${i?'':' checked'}><span style="font-family:'${n}';font-weight:${w}">${n}</span></label>`).join(''));
- q('kcBodies').insertAdjacentHTML('beforeend',KC.body.map((c,i)=>swatch('kcBody',c,!i)).join('')+'<label class="any" title="Any colour">Any colour <input type="color" id="kcAny" value="#7b4fa0"></label>');
+ q('kcBodies').insertAdjacentHTML('beforeend',KC.body.map((c,i)=>swatch('kcBody',c,!i)).join('')+'<label class="any" title="Any colour"><input type="color" id="kcAny" value="#7b4fa0" aria-label="Any colour"><span></span><em>Any colour</em></label>');
  q('kcInks').insertAdjacentHTML('beforeend',KC.ink.map((c,i)=>swatch('kcInk',c,!i)).join(''));
 
  // two lines when the text is long and has a space, then shrink until it fits

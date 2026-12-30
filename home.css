@@ -106,3 +106,22 @@ html.gated{overflow:hidden}
 
 /* keeps the page from shifting sideways when a popup locks scrolling */
 html{scrollbar-gutter:stable}
+
+/* text boxes: the highlight eases in and out */
+body input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=search]),body textarea{box-shadow:0 0 0 0 #22232500;transition:border-color .45s ease,background-color .45s ease,box-shadow .45s ease!important}
+body input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=search]):focus,body textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 4px #22232524}
+
+/* reviews: one at a time, sliding left */
+.reviews{margin-top:70px;border-top:1px solid #f5f4ef33;padding-top:50px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.slides{display:flex}
+.slides.move{transition:transform .9s var(--e)}
+.slides .quote{flex:0 0 100%;margin:0;border:0;padding:0}
+.dots{display:flex;gap:8px;margin-top:32px}
+.dots i{width:8px;height:8px;border-radius:99px;background:#f5f4ef44;transition:width .5s var(--e),background .5s}
+.dots i.on{width:26px;background:#f5f4ef}
+
+/* smooth cross-fade when moving between pages (browsers without support just switch) */
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+}

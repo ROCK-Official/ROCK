@@ -1,12 +1,12 @@
-// Prices below are SAMPLES. Replace them before going live.
+// Prices are in rupees.
 // Each colour has its own pictures. The first Black one is shown on the card.
 const set=(name,extra=[])=>[name,...extra,name+'-room'].map(n=>n+'.webp');
 const BW=[['Black','#222325'],['White','#f4f3ef']];
 const PRODUCTS=[
- {name:'Wall Headphone Stand',price:349,tag:'headphone',desc:'A minimal wall-mounted stand that keeps your headphones off the desk.',colors:BW,images:{Black:set('wall-black'),White:set('wall-white')}},
- {name:'Wallet',price:299,tag:'wallet',desc:'A slim sliding wallet that keeps your cash tucked away.',colors:BW,images:{Black:set('wallet-black',['wallet-black-open']),White:set('wallet-white',['wallet-white-open'])}},
- {name:'Under-Desk Headphone Stand',price:329,tag:'headphone',desc:'A headphone holder that sticks to the underside of your desk.',colors:BW,images:{Black:set('desk-black'),White:set('desk-white')}},
- {name:'Custom Keychain',custom:true,price:149,tag:'custom',desc:'A keychain printed with the text of your choice.',colors:[['Graphite','#2d2e31'],['Coral','#e8705f'],['Sage','#8aa68b'],['Ocean','#3f6fa8'],['Sand','#d8b985']],images:{Black:['keychain-black.webp','keychain-back.webp','keychain-black-room.webp']}}
+ {name:'Wall Headphone Stand',price:150,tag:'headphone',desc:'A minimal wall-mounted stand that keeps your headphones off the desk.',colors:BW,images:{Black:set('wall-black'),White:set('wall-white')}},
+ {name:'Wallet',price:250,tag:'wallet',desc:'A slim sliding wallet that keeps your cash tucked away.',colors:BW,images:{Black:set('wallet-black',['wallet-black-open']),White:set('wallet-white',['wallet-white-open'])}},
+ {name:'Under-Desk Headphone Stand',price:140,tag:'headphone',desc:'A headphone holder that sticks to the underside of your desk.',colors:BW,images:{Black:set('desk-black'),White:set('desk-white')}},
+ {name:'Custom Keychain',custom:true,price:50,tag:'custom',desc:'A keychain printed with the text of your choice.',colors:[['Graphite','#2d2e31'],['Coral','#e8705f'],['Sage','#8aa68b'],['Ocean','#3f6fa8'],['Sand','#d8b985']],images:{Black:['keychain-black.webp','keychain-back.webp','keychain-black-room.webp']}}
 ];
 const $=id=>document.getElementById(id),panel=$('panel'),track=$('track');
 const form=$('order');
@@ -16,7 +16,7 @@ function setSent(on){
  if(!on){visit++;form.querySelector('.btn').disabled=false}
  $('back').disabled=on;
  panel.classList.toggle('sent',on);
- $('doneTitle').textContent=on?'Order sent!':'';
+ $('doneTitle').textContent=on?'Request sent!':'';
  $('doneText').textContent=on?'Please check your email for more information.':'';
  clearInterval(countdown);
  if(!on)return;
@@ -28,12 +28,16 @@ function setSent(on){
 // steps: 'view' (details), 'custom' (keychain designer), 'form'
 function step(s){
  const designing=!!current.custom&&s!=='view';
+ const media=panel.querySelector('.media'),from=media.offsetHeight;
  $('view').hidden=s!=='view';$('custom').hidden=s!=='custom';form.hidden=s!=='form';
  $('maker').hidden=!designing;track.hidden=designing;
  panel.querySelector('.arrows').hidden=designing||track.children.length<2;
  panel.classList.toggle('designing',designing);
  $('back').textContent=current.custom?'← Back to design':'← Back to details';
  panel.scrollTop=0;
+ // glide between the two picture heights instead of jumping (mostly seen on phones)
+ const to=media.offsetHeight;
+ if(panel.open&&from!==to)media.animate([{height:from+'px',overflow:'hidden'},{height:to+'px',overflow:'hidden'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
 let current;
 // room photos fill the frame; cut-out renders sit inside it
@@ -51,7 +55,7 @@ function open_(p){
  $('colors').querySelectorAll('label').forEach(l=>l.remove());
  p.colors.forEach(([n,c],i)=>$('colors').insertAdjacentHTML('beforeend',`<label title="${n}"><input type="radio" name="swatch" value="${n}" aria-label="${n}" ${i?'':'checked'}><span style="background:${c}"></span></label>`));
  form.elements.colour.value=p.colors[0][0];$('note').textContent='';KC.reset();step('view');
- $('colors').hidden=!!p.custom;$('orderBtn').textContent=p.custom?'Customise':'Get Quote';
+ $('colors').hidden=!!p.custom;$('orderBtn').textContent=p.custom?'Customise':'Request Order';
  panel.showModal();track.scrollLeft=0;
  document.documentElement.style.overflow='hidden';
 }
@@ -93,6 +97,12 @@ $('orderBtn').onclick=()=>{step(current.custom?'custom':'form');if(current.custo
 $('kcBack').onclick=()=>step('view');
 $('kcQuote').onclick=()=>{if(KC.save(form))step('form')};
 $('back').onclick=()=>step(current.custom?'custom':'view');
+// phone: digits only, 10 at most (drops +91 or a leading 0 from autofill or paste)
+form.elements.phone.oninput=e=>{
+ let d=e.target.value.replace(/\D/g,'');
+ if(d.length>10)d=d.replace(/^(91|0)/,'');
+ e.target.value=d.slice(0,10);
+};
 // sends to Netlify Forms (works only on the deployed site)
 form.onsubmit=async e=>{
  e.preventDefault();
@@ -109,3 +119,10 @@ form.onsubmit=async e=>{
   note.textContent='That didn’t send. Please try again in a moment.';btn.disabled=false;
  }
 };
+
+// a product picked on the home page arrives as products.html#its-name, so open its pop-up
+const picked=PRODUCTS.find(p=>'#'+p.name.toLowerCase().replaceAll(' ','-')===location.hash);
+if(picked){
+ history.replaceState(null,'',location.pathname); // a refresh won't reopen it
+ open_(picked);
+}

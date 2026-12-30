@@ -14,9 +14,9 @@
 .card:hover img{transform:scale(1.09) rotate(-2deg)}
 [hidden]{display:none!important}
 #empty{margin-top:50px}
-dialog{margin:auto;width:min(1100px,94vw);max-height:90svh;border:0;border-radius:28px;background:var(--w);color:var(--g);overflow:auto}
-dialog[open]{display:grid;grid-template-columns:1fr 1fr;animation:fade .6s var(--e)}
-dialog::backdrop{background:#000a;backdrop-filter:blur(8px)}
+#panel{margin:auto;width:min(1100px,94vw);max-height:90svh;border:0;border-radius:28px;background:var(--w);color:var(--g);overflow:auto}
+#panel[open]{display:grid;grid-template-columns:1fr 1fr;animation:fade .6s var(--e)}
+#panel::backdrop{background:#000a;backdrop-filter:blur(8px)}
 .media{position:relative;background:#e7e5de;min-width:0}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
 .track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:contain;scroll-snap-align:center;padding:16px;border-radius:32px}
@@ -28,7 +28,7 @@ dialog::backdrop{background:#000a;backdrop-filter:blur(8px)}
 .contacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
 .contacts a{padding:14px 26px;border-radius:99px;background:var(--g);color:var(--w);font-weight:400}
 .contacts a:not([href]){opacity:.4}
-@media(max-width:760px){dialog[open]{grid-template-columns:1fr}.info{padding:28px}}
+@media(max-width:760px){#panel[open]{grid-template-columns:1fr}.info{padding:28px}}
 
 /* Compact shop grid: 4 across on desktop, 3 on tablet, 2 on phones */
 .shop .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 18px;max-width:1200px;margin-inline:auto}
@@ -59,10 +59,10 @@ dialog::backdrop{background:#000a;backdrop-filter:blur(8px)}
 .swatches input:focus-visible+span{outline:2px solid var(--g);outline-offset:4px}
 
 /* animations */
-dialog[open]{animation:pop .65s var(--e)}
-dialog::backdrop{animation:dim .5s ease}
-dialog.closing{animation:pop .35s ease reverse forwards}
-dialog.closing::backdrop{animation:dim .35s ease reverse forwards}
+#panel[open]{animation:pop .65s var(--e)}
+#panel::backdrop{animation:dim .5s ease}
+#panel.closing{animation:pop .35s ease reverse forwards}
+#panel.closing::backdrop{animation:dim .35s ease reverse forwards}
 #view>*,.info form>*{animation:slide .6s var(--e) backwards}
 #view>:nth-child(2),.info form>:nth-child(2){animation-delay:.05s}
 #view>:nth-child(3),.info form>:nth-child(n+3){animation-delay:.1s}
@@ -79,29 +79,29 @@ dialog.closing::backdrop{animation:dim .35s ease reverse forwards}
 
 /* order sent: blurred pop-up with a green tick */
 .media,.info{transition:opacity .5s ease} /* animating the blur itself stutters */
-dialog.sent>.media,dialog.sent>.info{filter:blur(12px);opacity:.25;user-select:none}
+#panel.sent>.media,#panel.sent>.info{filter:blur(12px);opacity:.25;user-select:none}
 .done{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12vw;text-align:center;pointer-events:none;visibility:hidden}
-dialog.sent .done{visibility:visible}
+#panel.sent .done{visibility:visible}
 .done svg{width:110px;height:110px;fill:none;stroke:#2e9e5b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .done circle,.done path{stroke-dasharray:1 1;stroke-dashoffset:1}
 .done h3{font-size:clamp(30px,4vw,44px);font-weight:500;line-height:1.2}
 .done p{max-width:320px}
-dialog.sent .done svg{animation:tick-pop .6s var(--e) both}
-dialog.sent .done circle{animation:draw .6s ease forwards}
-dialog.sent .done path{animation:draw .45s .5s ease forwards}
-dialog.sent .done h3,dialog.sent .done p{animation:slide .6s .75s var(--e) backwards}
+#panel.sent .done svg{animation:tick-pop .6s var(--e) both}
+#panel.sent .done circle{animation:draw .6s ease forwards}
+#panel.sent .done path{animation:draw .45s .5s ease forwards}
+#panel.sent .done h3,#panel.sent .done p{animation:slide .6s .75s var(--e) backwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes tick-pop{from{transform:scale(.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.done *{animation-duration:.01s!important;animation-delay:0s!important}}
 
 /* closing fade: needs its own keyframe names, or the browser won't replay the finished opening animation */
-dialog[open].closing{animation:leave .35s ease forwards}
-dialog[open].closing::backdrop{animation:leave-dim .35s ease forwards}
+#panel[open].closing{animation:leave .35s ease forwards}
+#panel[open].closing::backdrop{animation:leave-dim .35s ease forwards}
 @keyframes leave{to{opacity:0;transform:translateY(24px) scale(.97)}}
 @keyframes leave-dim{to{opacity:0}}
 .info .btn:disabled{opacity:.6;cursor:default}
 .done .timer{position:absolute;left:24px;right:24px;bottom:24px;max-width:none;font-size:14px;opacity:.65}
-dialog.sent{overflow:hidden} /* keeps the tick and countdown inside the pop-up */
+#panel.sent{overflow:hidden} /* keeps the tick and countdown inside the pop-up */
 
 .track img.room{padding:0;border-radius:0;object-fit:cover;height:100%}
 
@@ -109,6 +109,7 @@ dialog.sent{overflow:hidden} /* keeps the tick and countdown inside the pop-up *
 .maker{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;min-height:100%;text-align:center}
 .maker svg{width:100%;max-height:60svh}
 .maker .tag-shape{filter:drop-shadow(0 1px 1.2px #0005);transition:fill .3s}
+#kcOut{transition:fill .3s}
 .maker p{font-size:14px;opacity:.65}
 #custom{display:flex;flex-direction:column;gap:20px}
 .field{display:grid;gap:8px;font-weight:400}
@@ -121,15 +122,12 @@ dialog.sent{overflow:hidden} /* keeps the tick and countdown inside the pop-up *
 .info .fonts span{display:block;width:auto;height:auto;padding:8px 16px;border-radius:99px;border:1.5px solid #22232533;font-size:18px}
 .info .fonts input:checked+span{background:var(--g);color:var(--w)}
 .fonts input:focus-visible+span{outline:2px solid var(--g);outline-offset:3px}
-.info .swatches .any{display:flex;align-items:center;gap:8px;font-size:15px}
-.any input{width:44px;height:36px;padding:0;border:0;background:none;cursor:pointer}
 .info #custom>.btn{margin-top:8px;flex:none}
 @media(max-width:760px){
- dialog.designing .media{position:sticky;top:0;z-index:1}
+ #panel.designing .media{position:sticky;top:0;z-index:1}
  .maker{padding:12px 56px 12px 12px;min-height:0;gap:4px}
  .maker svg{max-height:26svh}
 }
-.info .swatches .any input{position:static;opacity:1;width:44px;height:36px}
 @media(min-width:761px){.maker{min-height:min(90svh,640px)}}
 .size{display:grid;grid-template-columns:1fr auto;gap:8px;font-weight:400}
 .size input{grid-column:1/-1;width:100%;accent-color:var(--g);cursor:pointer}
@@ -140,9 +138,8 @@ dialog.sent{overflow:hidden} /* keeps the tick and countdown inside the pop-up *
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 #search::-webkit-search-cancel-button:hover{opacity:1}
 
-/* wide screens: the product background runs all the way down the pop-up */
+/* wide screens */
 @media(min-width:761px){
- dialog[open]{background:linear-gradient(90deg,#e7e5de 50%,var(--w) 50%)}
  .maker{min-height:90svh}
 }
 
@@ -171,9 +168,23 @@ dialog.sent{overflow:hidden} /* keeps the tick and countdown inside the pop-up *
 .maker svg{overflow:visible}
 /* wide screens: the picture side is exactly as tall as the pop-up, so arrows and note sit at the bottom */
 @media(min-width:761px){
- dialog[open]{height:min(90svh,720px)}
+ #panel[open]{height:min(90svh,720px)}
  .media{height:min(90svh,720px)}
  .track img{aspect-ratio:auto;height:100%;min-height:0}
  .maker{height:100%;min-height:0}
  .maker svg{flex:1;min-height:0;max-height:none}
 }
+
+/* keep room for scrollbars at all times, so nothing jumps sideways when one appears or goes */
+html{scrollbar-gutter:stable}
+@media(min-width:761px){#panel{scrollbar-gutter:stable}}
+/* custom colour: rainbow circle with the colour picker hidden on top of it */
+.info .swatches .any{position:relative;display:flex;align-items:center;gap:8px;font-size:15px}
+.any em{font-style:normal}
+.info .swatches .any input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.swatches .any span{display:block;border-radius:50%;background:conic-gradient(#f44,#fc3,#4c6,#3cd,#47f,#b4e,#f44)}
+.swatches .any:hover span{transform:scale(1.12)}
+#kcBodies:not(:has([type=radio]:checked)) .any span{box-shadow:0 0 0 2px var(--g);transform:scale(1.12)}
+.swatches .any input:focus-visible+span{outline:2px solid var(--g);outline-offset:4px}
+/* pictures fade back in when you return from the designer */
+#track:not([hidden]),.arrows:not([hidden]){animation:dim .5s ease}

@@ -57,7 +57,7 @@
    <p class="price" id="pPrice"></p>
    <fieldset class="swatches" id="colors"><legend>Colour</legend></fieldset>
    <p>Material: PLA</p>
-   <button type="button" class="btn" id="orderBtn">Get Quote</button>
+   <button type="button" class="btn" id="orderBtn">Request Order</button>
   </div>
   <div id="custom" hidden>
    <button type="button" class="back" id="kcBack">← Back to details</button>
@@ -67,11 +67,11 @@
    <fieldset class="fonts" id="kcFonts"><legend>Font</legend></fieldset>
    <fieldset class="swatches" id="kcBodies"><legend>Keychain colour</legend></fieldset>
    <fieldset class="swatches" id="kcInks"><legend>Text colour</legend></fieldset>
-   <button type="button" class="btn" id="kcQuote">Get Quote</button>
+   <button type="button" class="btn" id="kcQuote">Request Order</button>
   </div>
   <form id="order" name="order" method="POST" data-netlify="true" netlify-honeypot="website" hidden>
    <button type="button" class="back" id="back">← Back to details</button>
-   <p>No payment here. I’ll confirm the price, then send you a UPI QR code on WhatsApp.</p>
+   <p>No payment here. We’ll confirm your order and any delivery charge on WhatsApp. Pay by UPI or Cash on Delivery.</p>
    <input type="hidden" name="form-name" value="order">
    <input type="hidden" name="product">
    <input type="hidden" name="colour">
@@ -82,11 +82,11 @@
    <p hidden><label>Leave this empty<input name="website"></label></p>
    <label>Quantity<input type="number" name="quantity" min="1" value="1" required></label>
    <label>Your name<input name="name" autocomplete="name" required></label>
-   <label>WhatsApp number<input type="tel" name="phone" autocomplete="tel" pattern="[0-9+ ]{10,15}" title="10 to 15 digits" required></label>
-   <label>Email<input type="email" name="email" autocomplete="email" required></label>
+   <label>WhatsApp number<input type="tel" name="phone" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" title="10-digit mobile number, without +91" required></label>
+   <label>Email<input type="email" name="email" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="An email like name@example.com" required></label>
    <label class="check"><input type="checkbox" name="agreed-terms" value="yes" required> <span>I agree to the <a href="terms.html" target="_blank">Terms and Conditions</a></span></label>
    <p>Your details are used only to handle your order.</p>
-   <button class="btn">Get Quote</button>
+   <button class="btn">Request Order</button>
    <p id="note" role="status"></p>
   </form>
  </div>
@@ -98,7 +98,7 @@
   <a data-link="whatsapp" href="#">Join the WhatsApp group</a>
   <a data-link="instagram" href="#">Follow on Instagram</a>
  </div>
- <div class="legal"><a href="terms.html">Terms and Conditions</a><a href="faqs.html">FAQs</a><a href="credits.html">Credits</a><a href="feedback.html">Feedback</a><a data-link="contact" href="#">Contact us</a><small>© 2026 ROCK</small></div>
+ <div class="legal"><a href="terms.html">Terms and Conditions</a><a href="faqs.html">FAQs</a><a href="credits.html">Credits</a><a href="feedback.html">Feedback</a><a data-link="contact" href="#">Contact us: +91 97178 74372</a><small>© 2026 ROCK</small></div>
 </footer>
 
 <script src="keychain.js"></script>
